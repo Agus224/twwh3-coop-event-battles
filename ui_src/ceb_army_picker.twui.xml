@@ -7,6 +7,8 @@
 				<DY_text this="588B5F66-7E52-464E-97D197407DB4A7DA" />
 				<ceb_page this="9DDCAACB-BC85-457E-BC135E8A19392DFF" />
 				<ceb_row_template this="7A43DB14-3BF1-4FC5-A2F031BFD5537B93" />
+				<ceb_scroll_entry_template this="E8CFE5A0-A803-4F21-9811-8A03442001D1" />
+				<ceb_unit_preview_template this="4BE3A2A0-7A35-4B76-9C6A-1FA2F7B64011" />
 				<ceb_army_prev this="6C5101FD-6F61-4D25-AD6514BDD91B8E4A" />
 				<ceb_army_more this="BC3714E3-C0B7-4281-88325D343A3BF21C" />
 				<button_cancel this="356B9821-7DEF-44CE-8723D3ABF803BD0C" />
@@ -276,5 +278,22 @@
 				</inactive>
 			</states>
 		</button_cancel>
+		<ceb_scroll_entry_template this="E8CFE5A0-A803-4F21-9811-8A03442001D1" id="ceb_scroll_entry_template" uniqueguid="E8CFE5A0-A803-4F21-9811-8A03442001D1" offset="0.00,0.00" allowhorizontalresize="true" allowverticalresize="true" priority="250" tooltipslocalised="true" visible="false">
+			<states>
+				<newstate this="51A070BF-B18F-473C-A32C-902DC8950311" name="NewState" uniqueguid="51A070BF-B18F-473C-A32C-902DC8950311" width="920" height="112" interactive="true" />
+			</states>
+		</ceb_scroll_entry_template>
+		<ceb_unit_preview_template this="4BE3A2A0-7A35-4B76-9C6A-1FA2F7B64011" id="ceb_unit_preview_template" uniqueguid="4BE3A2A0-7A35-4B76-9C6A-1FA2F7B64011" offset="0.00,0.00" allowhorizontalresize="true" allowverticalresize="true" priority="250" tooltipslocalised="true" visible="false">
+			<states>
+				<newstate this="C034638E-74B0-49AA-9BB6-A7A66D8E7211" name="NewState" uniqueguid="C034638E-74B0-49AA-9BB6-A7A66D8E7211" width="24" height="52" interactive="false">
+					<imagemetrics>
+						<image this="584918F4-606C-4203-AB8C-432BCE6B5770" uniqueguid="584918F4-606C-4203-AB8C-432BCE6B5770" componentimage="C15345E7-F9E5-4871-839A-9B1846C87C31" width="24" height="52" />
+					</imagemetrics>
+				</newstate>
+			</states>
+			<componentimages>
+				<component_image this="C15345E7-F9E5-4871-839A-9B1846C87C31" uniqueguid="C15345E7-F9E5-4871-839A-9B1846C87C31" imagepath="ui/skins/default/unit_card_ph.png" />
+			</componentimages>
+		</ceb_unit_preview_template>
 	</components>
 </layout>

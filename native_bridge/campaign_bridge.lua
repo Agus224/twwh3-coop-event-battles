@@ -1,10 +1,10 @@
--- Co-op Event Battles native companion 1.2.0.
+-- Co-op Event Battles native companion 1.2.1.
 -- Real campaign army connection: no unit copies, loans or result emulation. The army is teleported
 -- beside the host (and back after the battle), like the game's quest teleport.
 -- Requires the same supported native DLL and companion on every human client.
 -- Release based on the pack verified by the user in single-player and multiplayer.
 local ceb = {
-	version = "1.2.0",
+	version = "1.2.1",
     protocol = "1",
     peers = {},
     legacy_loans = {},
@@ -1125,12 +1125,12 @@ local function button_text(uic, text)
 end
 
 ceb.ui_layout = {
-	width = 600,
+	width = 920,
 	margin = 24,
 	title_h = 28,
 	text_h = 78,
-	row_h = 52,
-	button_h = 40,
+	row_h = 112,
+	button_h = 44,
 	footer_h = 34,
 	footer_gap = 40,
 	rows_per_page = 5,
@@ -1174,14 +1174,9 @@ function ceb:ui_build_invite_dialog()
 		local sw, sh = core:get_screen_resolution()
 		local width = math.min(L.width, sw - 48)
 		local fixed_h = L.margin * 2 + L.title_h + 8 + L.text_h + 12 + L.footer_gap + L.footer_h
-		local per_page = math.max(1, math.min(L.rows_per_page, math.floor((sh - 48 - fixed_h) / L.row_h)))
-		self.ui.rows_per_page = per_page
-		local pages = math.max(1, math.ceil(#candidates / per_page))
-		self.ui.page = math.max(1, math.min(self.ui.page or 1, pages))
-		local first = (self.ui.page - 1) * per_page + 1
-		local last = math.min(#candidates, first + per_page - 1)
-		local rows = math.max(0, last - first + 1)
-		local height = fixed_h + rows * L.row_h
+		local panel_rows = math.max(2, math.min(L.rows_per_page,
+			math.floor((sh - 48 - fixed_h) / L.row_h)))
+		local height = fixed_h + panel_rows * L.row_h
 		place(panel, (sw - width) / 2, (sh - height) / 2, width, height)
 		local dx, dy = position(panel)
 		local dw, dh = bounds(panel)
@@ -1201,49 +1196,125 @@ function ceb:ui_build_invite_dialog()
 		place(text, x, y, inner_w, L.text_h)
 		y = y + L.text_h + 12
 
-		local template = find_uicomponent(panel, "ceb_row_template")
-		assert(template, "army picker row template missing")
-		template:SetVisible(false)
-		for i = first, last do
-			local row = UIComponent(template:CopyComponent("ceb_army_" .. i))
-			panel:Adopt(row:Address())
-			row:SetVisible(true)
-			row:SetState("active")
-			button_text(row, self:ui_army_label(candidates[i]))
-			row:SetTooltipText(self:ui_army_label(candidates[i]) .. "\n" .. self:txt("accept_tooltip"), true)
-			row:SetDockingPoint(2)
-			row:SetDockOffset(0, math.floor(y - dy))
-			y = y + L.row_h
+		local row_template = find_uicomponent(panel, "ceb_row_template")
+		local entry_template = find_uicomponent(panel, "ceb_scroll_entry_template")
+		local icon_template = find_uicomponent(panel, "ceb_unit_preview_template")
+		assert(row_template and entry_template and icon_template, "army picker preview templates missing")
+		row_template:SetVisible(false)
+		entry_template:SetVisible(false)
+		icon_template:SetVisible(false)
+
+		local listview = UIComponent(panel:CreateComponent("ceb_army_scroll", "ui/templates/listview"))
+		listview:SetVisible(true); listview:SetInteractive(true); listview:SetDockingPoint(0)
+		local view_x = dx + L.margin
+		local view_y = dy + L.margin + L.title_h + 8 + L.text_h + 12
+		local view_w = L.width - 2 * L.margin
+		local visible_rows = math.max(1, panel_rows - 1)
+		local view_h = visible_rows * L.row_h
+		listview:SetCanResizeWidth(true); listview:SetCanResizeHeight(true)
+		listview:Resize(view_w, view_h); listview:MoveTo(view_x, view_y)
+		local clip = find_uicomponent(listview, "list_clip")
+		local list_box = find_uicomponent(listview, "list_box")
+		local slider = find_uicomponent(listview, "vslider")
+		assert(clip and list_box and slider, "army picker scroll components missing")
+		clip:SetCanResizeWidth(true); clip:SetCanResizeHeight(true)
+		clip:Resize(view_w - 24, view_h); clip:MoveTo(view_x, view_y)
+		list_box:SetCanResizeWidth(true); list_box:SetCanResizeHeight(true)
+		list_box:SetDockingPoint(0)
+		list_box:Resize(view_w - 24, math.max(view_h, #candidates * L.row_h))
+		list_box:MoveTo(view_x, view_y)
+		slider:SetVisible(#candidates > visible_rows)
+		slider:SetCanResizeHeight(true); slider:Resize(20, view_h)
+		slider:MoveTo(view_x + view_w - 20, view_y)
+
+		local entry_w = view_w - 24
+		local button_w = math.floor(entry_w * 0.64)
+		local icon_w, icon_h, icon_gap, max_icons = 24, 52, 2, 20
+		local columns = math.max(1, math.min(max_icons,
+			math.floor((entry_w - 16 + icon_gap) / (icon_w + icon_gap))))
+		for i, cqi in ipairs(candidates) do
+			local character = self:get_char(cqi)
+			local mf = character and character:has_military_force() and character:military_force()
+			if mf then
+				local entry = UIComponent(entry_template:CopyComponent("ceb_scroll_entry_" .. i))
+				list_box:Adopt(entry:Address())
+				entry:SetVisible(true); entry:SetDockingPoint(0)
+				entry:SetCanResizeWidth(true); entry:SetCanResizeHeight(true)
+				entry:Resize(entry_w, L.row_h)
+				local entry_x, entry_y = entry:Position()
+
+				local row = UIComponent(row_template:CopyComponent("ceb_army_" .. i))
+				entry:Adopt(row:Address()); row:SetVisible(true)
+				row:SetDockingPoint(0); row:SetCanResizeWidth(true); row:SetCanResizeHeight(true)
+				local label = self:ui_army_label(cqi)
+				for _, state in ipairs({"active", "hover", "down", "down_off", "inactive"}) do
+					row:SetState(state); row:SetStateText(label, "")
+				end
+				row:SetState("active")
+				row:Resize(button_w, L.button_h); row:MoveTo(entry_x + 8, entry_y + 2)
+				row:SetTooltipText(label .. "\n" .. self:txt("accept_tooltip"), true)
+
+				local units = mf:unit_list()
+				local total = units:num_items()
+				local count = math.min(total, max_icons, columns * 2)
+				local preview_y = entry_y + L.button_h + 6
+				for u = 0, count - 1 do
+					local unit = units:item_at(u)
+					local icon = UIComponent(icon_template:CopyComponent("ceb_unit_preview_" .. i .. "_" .. (u + 1)))
+					entry:Adopt(icon:Address())
+					icon:SetVisible(true); icon:SetInteractive(false); icon:SetDockingPoint(0)
+					icon:SetCanResizeWidth(true); icon:SetCanResizeHeight(true)
+					local col, line = u % columns, math.floor(u / columns)
+					icon:Resize(icon_w, icon_h)
+					icon:MoveTo(entry_x + 8 + col * (icon_w + icon_gap), preview_y + line * (icon_h + 4))
+
+					local image = nil
+					pcall(function()
+						local cco_unit = cco("CcoCampaignUnit", unit:command_queue_index())
+						local path = cco_unit:Call("IconPath")
+						if type(path) == "string" and path ~= "" and not string.find(path, "unit_card_ph") then
+							image = path
+						end
+						if not image then
+							local context = cco_unit:Call("CharacterContext")
+							local character_path = context and context:Call("ImageCardPath")
+							if type(character_path) == "string" and character_path ~= "" and
+								not string.find(character_path, "unit_card_ph") then image = character_path end
+						end
+					end)
+					if not image then
+						pcall(function()
+							local path = common.get_context_value(
+								"CcoCampaignUnit", unit:command_queue_index(), "IconPath()")
+							if type(path) == "string" and path ~= "" and not string.find(path, "unit_card_ph") then image = path end
+						end)
+					end
+					if image then
+						pcall(function()
+							icon:SetImagePath(image, 0)
+							icon:ResizeCurrentStateImage(0, icon_w, icon_h)
+						end)
+					end
+					icon:SetTooltipText(tostring(unit:unit_key()), true)
+				end
+			end
 		end
 
 		-- A dedicated footer is below the list, with a visible gap. Its controls
-		-- never share the list's row template positions or count as an army.
+		-- remains outside the scroll viewport so it has a stable size and position.
 		local footer_y = dy + dh - L.margin - L.footer_h
-		local nav_w = math.min(100, math.floor((inner_w - 160) / 2))
 		local prev = find_uicomponent(panel, "ceb_army_prev")
 		local next_button = find_uicomponent(panel, "ceb_army_more")
 		local page = find_uicomponent(panel, "ceb_page")
 		local cancel = find_uicomponent(panel, "button_cancel")
 		assert(prev and next_button and page and cancel, "army picker footer missing")
-		prev:SetVisible(pages > 1)
-		next_button:SetVisible(pages > 1)
-		page:SetVisible(pages > 1)
-		button_text(prev, T.previous)
-		button_text(next_button, T.next)
-		prev:SetState(self.ui.page > 1 and "active" or "inactive")
-		next_button:SetState(self.ui.page < pages and "active" or "inactive")
-		page:SetStateText(string.format("%d / %d", self.ui.page, pages), "")
+		prev:SetVisible(false); next_button:SetVisible(false); page:SetVisible(false)
 		button_text(cancel, T.decline)
 		cancel:SetTooltipText(self:txt("decline_tooltip"), true)
-		local function dock(uic, point, ox, oy) uic:SetDockingPoint(point); uic:SetDockOffset(math.floor(ox), math.floor(oy)) end
-		dock(prev, 7, L.margin, -L.margin)
-		dock(page, 7, L.margin + 108, -L.margin - 8)
-		dock(next_button, 7, L.margin + 170, -L.margin)
-		dock(cancel, 9, -L.margin, -L.margin)
-		self:log(string.format("Invite picker: screen %dx%d, panel %dx%d, page %d/%d, %d rows",
-			sw, sh, dw, dh, self.ui.page, pages, rows))
-		self:log("Picker geometry: panel " .. geometry(panel) .. ", text " .. geometry(text) .. ", row1 " ..
-			geometry(find_uicomponent(panel, "ceb_army_" .. first)) .. ", cancel " .. geometry(cancel) .. ", next " .. geometry(next_button))
+		place(cancel, x + inner_w - 112, footer_y, 112, L.footer_h)
+		self.ui.rows_per_page = visible_rows
+		self:log(string.format("Invite picker: screen %dx%d, panel %dx%d, %d armies, scroll viewport %d rows",
+			sw, sh, dw, dh, #candidates, visible_rows))
 	end)
 	if not ok then self:log("UI error (invite): " .. tostring(err)) end
 end

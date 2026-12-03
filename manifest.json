@@ -1,0 +1,23 @@
+{
+  "version": "1.2.1",
+  "build": "6c84b066",
+  "protocol": 1,
+  "content_sha256": "6c84b066fdf010cc86efe95f9693c0dea2dcaaf92883801489b02a54b358d1b0",
+  "pack_sha256": "efedd91af39b22ca984551b6be0a5b855459418ed50c343ccc7e0e7faf59f57f",
+  "per_join_inspection": "All human clients must acknowledge matching force CQIs and participant count before native.join",
+  "installed": false,
+  "activated": false,
+  "live_game_validated": false,
+  "members": [
+    "script/campaign/mod/coop_event_battles.lua",
+    "script/battle/mod/coop_event_battles_battle.lua",
+    "ui/common ui/ceb_army_picker.twui.xml",
+    "ui/common ui/ceb_hud.twui.xml",
+    "ui/common ui/ceb_settings.twui.xml",
+    "ui/campaign ui/mp_pending_action_blocking_msg.twui.xml",
+    "script/campaign/mod/coop_event_battles_native_blob.lua"
+  ],
+  "dll_required": "embedded in the pack (script/campaign/mod/coop_event_battles_native_blob.lua); written beside Warhammer3.exe on campaign load",
+  "native_api": "status(); inspect(game_interface, host_force_cqi, ally_force_cqi[, flags]); join(game_interface, host_force_cqi, ally_force_cqi[, flags]); flags 1 = single-player same-faction test",
+  "dll_sha256": "d06c8e73e7fdf5a08094418015c48537d4543947d81ef30d658cacdaca230a32"
+}

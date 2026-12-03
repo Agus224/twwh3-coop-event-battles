@@ -1,0 +1,13 @@
+CO-OP EVENT BATTLES 1.2.1
+
+ESPAÑOL
+
+Selector de refuerzos scrolleable, con preview de las unidades debajo del nombre de cada general y botones un poco más altos. Mantiene las batallas normales configurables de la 1.2.0, con filtro de tamaño y costo opcional de teletransporte.
+
+No funciona la batalla de Gotrek y Félix: su mapa no tiene un punto de entrada para el ejército aliado. La UI se probó en un jugador; la configuración de batallas normales y las correcciones multijugador de la 1.2.0 todavía requieren una prueba co-op.
+
+ENGLISH
+
+Scrollable reinforcement picker with unit previews below each general and slightly taller buttons. Includes the configurable normal battles from 1.2.0, with an optional size filter and teleport cost.
+
+The Gotrek & Felix battle does not work because its map has no entry point for the allied army. The UI was tested in single-player; the normal battle settings and 1.2.0 multiplayer fixes still need co-op testing.
