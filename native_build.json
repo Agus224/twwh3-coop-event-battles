@@ -1,6 +1,6 @@
 {
-  "version": "1.2.1",
-  "source_sha256": "dd701fac3b32de9bcc5ef6eebcbdaa12d855309e820999264a4bfddaa59c74ec",
+  "version": "1.2.2",
+  "source_sha256": "29a91238dd8068f999ecf7b0116e713566178cfd109fd5a8373f4b3e9afc9bc3",
   "inputs": [
     "bridge_core.c",
     "bridge_core.h",
@@ -11,5 +11,5 @@
     "build.cmd",
     "VERSION.json"
   ],
-  "dll_sha256": "d06c8e73e7fdf5a08094418015c48537d4543947d81ef30d658cacdaca230a32"
+  "dll_sha256": "f8372920a66cfbdbaa98d1667b2ac5c96264ad8df3c5fe0a22371f901e533c7c"
 }

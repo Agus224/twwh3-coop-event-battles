@@ -1,0 +1,15 @@
+{
+  "version": "1.2.2",
+  "source_sha256": "29a91238dd8068f999ecf7b0116e713566178cfd109fd5a8373f4b3e9afc9bc3",
+  "inputs": [
+    "bridge_core.c",
+    "bridge_core.h",
+    "ceb_native_bridge.c",
+    "native_profile.h",
+    "ceb_version.h",
+    "ceb_version.rc",
+    "build.cmd",
+    "VERSION.json"
+  ],
+  "dll_sha256": "f8372920a66cfbdbaa98d1667b2ac5c96264ad8df3c5fe0a22371f901e533c7c"
+}

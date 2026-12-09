@@ -37,9 +37,9 @@ static char actual_hash[65];
  * 0x1426e941c(pending, local faction) holds: pending+0xd8 in 7..12, pending+0x29d != 0 and the local
  * faction listed in pending+0x178 (0x18-byte entries, faction first). ui+0x2f60 is the local context:
  * +0x90 model, +0x1c8 local faction. */
-#define CEB_CAMPAIGN_UI_GLOBAL_RVA 0x3f74188u
-#define CEB_RESULTS_LISTENER_VTABLE_RVA 0x3a534d0u
-#define CEB_RESULTS_HANDLER_RVA 0x1ecb0c4u
+#define CEB_CAMPAIGN_UI_GLOBAL_RVA 0x3f69f70u
+#define CEB_RESULTS_LISTENER_VTABLE_RVA 0x3a393b8u
+#define CEB_RESULTS_HANDLER_RVA 0x1d17f98u
 static CebPtr campaign_ui_global,results_listener_vtable,open_results_entry,rebuild_choosers_entry,open_pre_battle_entry;
 static int readable(CebPtr address,size_t n);
 static int read_ptr(CebPtr p,CebPtr *out) {*out=0;if(!readable(p,8)) return 0;memcpy(out,(void *)p,8);return 1;}

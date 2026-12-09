@@ -9,6 +9,7 @@ call build.cmd || goto failed
 echo [3/7] Tests del nucleo nativo (motor simulado) ...
 call test_core.cmd || goto failed
 echo [4/7] Validacion del binario (pefile) ...
+python test_profile.py || goto failed
 python validate_build.py || goto failed
 echo [5/7] Tests del acompanante Lua ...
 python test_companion.py || goto failed
@@ -19,7 +20,7 @@ echo [7/7] Verificando la DLL embebida en el pack ...
 python test_embedded_dll.py || goto failed
 echo.
 echo LISTO. Solo hace falta dist\coop_event_battles.pack (trae la DLL adentro).
-echo Copialo a la carpeta data o subilo a la Workshop. Ambos jugadores usan el mismo.
+echo Publicalo en la Workshop. Para jugar desde la suscripcion, no dejes otra copia en data.
 popd
 pause
 exit /b 0

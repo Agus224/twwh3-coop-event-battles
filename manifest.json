@@ -1,9 +1,9 @@
 {
-  "version": "1.2.1",
-  "build": "6c84b066",
+  "version": "1.2.2",
+  "build": "02f57806",
   "protocol": 1,
-  "content_sha256": "6c84b066fdf010cc86efe95f9693c0dea2dcaaf92883801489b02a54b358d1b0",
-  "pack_sha256": "efedd91af39b22ca984551b6be0a5b855459418ed50c343ccc7e0e7faf59f57f",
+  "content_sha256": "02f578062f324e88f266865047a7d9cc1b245750eb28a701afa6340a4a0267a7",
+  "pack_sha256": "3b67199acbd163914cda16646f452a38dcb35b8ff5c02c6a2492afe779dc13b7",
   "per_join_inspection": "All human clients must acknowledge matching force CQIs and participant count before native.join",
   "installed": false,
   "activated": false,
@@ -19,5 +19,5 @@
   ],
   "dll_required": "embedded in the pack (script/campaign/mod/coop_event_battles_native_blob.lua); written beside Warhammer3.exe on campaign load",
   "native_api": "status(); inspect(game_interface, host_force_cqi, ally_force_cqi[, flags]); join(game_interface, host_force_cqi, ally_force_cqi[, flags]); flags 1 = single-player same-faction test",
-  "dll_sha256": "d06c8e73e7fdf5a08094418015c48537d4543947d81ef30d658cacdaca230a32"
+  "dll_sha256": "f8372920a66cfbdbaa98d1667b2ac5c96264ad8df3c5fe0a22371f901e533c7c"
 }

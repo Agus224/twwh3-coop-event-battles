@@ -1,0 +1,36 @@
+{
+  "native_core": {
+    "checks": 451,
+    "failures": 0,
+    "engine": "simulated"
+  },
+  "lua_companion": {
+    "lua_runtime": "Lua 5.1 via lupa.lua51",
+    "tests_run": 53,
+    "failures": 0,
+    "errors": 0,
+    "success": true,
+    "live_game_tested": false,
+    "native_dll_mocked": true,
+    "limitations": [
+      "Does not execute the DLL or render the UI.",
+      "Does not establish multiplayer control, battle loading or native casualty/XP behavior."
+    ]
+  },
+  "dll_checks": 13,
+  "executable_profile_tests": 4,
+  "battle_library_regressions": {
+    "tests": 3,
+    "game_patch": "9.0.6",
+    "failures": 0
+  },
+  "release_guard_regressions": {
+    "tests_passed": 2,
+    "historical_1_1_only_test_skipped": 1
+  },
+  "embedded_dll_byte_identical": true,
+  "live_coop_tested": false,
+  "clean_source_rebuild_identical": true,
+  "independent_branch_topology_checks": 216,
+  "lua_export_abi_checks": 10
+}

@@ -1,0 +1,12 @@
+{
+  "mod_version": "1.2.2",
+  "mod_build": "02f57806",
+  "game_patch": "9.0.6",
+  "platform": "Windows x64 / Steam",
+  "steam_app_id": "1142710",
+  "steam_build_id": "27229048",
+  "exe_sha256": "1cc5f0d28af854586e1c66322954bab63b3ce08c3c3cf4121772cbe5a23c4b1e",
+  "game_tested": false,
+  "native_abi": 1,
+  "network_protocol": 1
+}

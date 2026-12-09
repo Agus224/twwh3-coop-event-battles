@@ -1,78 +1,78 @@
 {
-  "exe_sha256": "d2a8a58288bf8bd86768f21ff6be036cebb1916f9c312999c60afc1abe13789f",
-  "image_size": 240361472,
-  "timestamp": 1793237003,
+  "exe_sha256": "1cc5f0d28af854586e1c66322954bab63b3ce08c3c3cf4121772cbe5a23c4b1e",
+  "image_size": 265220096,
+  "timestamp": 1796347469,
   "functions": {
     "allocate": {
-      "rva": "0x4f38e0",
+      "rva": "0x4d58f0",
       "signature": "48895c2408574883ec3065488b042558000000488bf9b918"
     },
     "release": {
-      "rva": "0x509184",
-      "signature": "4885c9741e534883ec20488bd9e80a5b0300488b059361f8"
+      "rva": "0x53f910",
+      "signature": "4885c9741e534883ec20488bd9e88ef5feff488b050ff1f3"
     },
     "destroy_cohort": {
-      "rva": "0x267c988",
-      "signature": "40534883ec20488bd94881c110040000e893a8ffff488d8b"
+      "rva": "0x2674f04",
+      "signature": "40534883ec20488bd94881c110040000e80fa8ffff488d8b"
     },
     "construct_cohort": {
-      "rva": "0x266eb78",
+      "rva": "0x2667060",
       "signature": "48895c24204c894424185556574154415541564157488d6c"
     },
     "append_cohort": {
-      "rva": "0x2648688",
+      "rva": "0x2640c28",
       "signature": "488bc44889580848896810488970184889782041564883ec"
     },
     "prepare_character": {
-      "rva": "0x26bbec8",
+      "rva": "0x26b4418",
       "signature": "4883ec38488b82a00300004885c07404488b401080b8c41b"
     },
     "observe_force": {
-      "rva": "0x1c41354",
+      "rva": "0x1c36b88",
       "signature": "48895c24104889742418574883ec20488bd9488bfa488b49"
     },
     "initialize_cohort": {
-      "rva": "0x26a1264",
+      "rva": "0x2699754",
       "signature": "40555356574154415541564157488bec4883ec484c8b9af8"
     },
     "lookup_force": {
-      "rva": "0x1c705e0",
-      "signature": "4883ec28833a00740fe80244b4ff4885c07405488b00eb02"
+      "rva": "0x1c65fa0",
+      "signature": "4883ec28833a00740fe81243b4ff4885c07405488b00eb02"
     },
     "at_war": {
-      "rva": "0x26c0848",
-      "signature": "4883ec28e8cf40feff4533c084c07404b001eb24483bd174"
+      "rva": "0x26b8dc0",
+      "signature": "4883ec28e83f40feff4533c084c07404b001eb24483bd174"
     },
     "reinforcement_direction": {
-      "rva": "0x2698abc",
+      "rva": "0x2691068",
       "signature": "48895c241048896c2420565741564883ec20488be94d8bf1"
     },
     "make_force_data": {
-      "rva": "0x266fcc4",
+      "rva": "0x26681ac",
       "signature": "48895c240848896c24104889742418574883ec2048891148"
     },
     "push_force_data": {
-      "rva": "0x26458c0",
+      "rva": "0x263de70",
       "signature": "48895c240848896c2410488974241857415641574883ec20"
     },
     "destroy_force_data": {
-      "rva": "0x267ca50",
-      "signature": "40534883ec20488bd9488b89800000004885c97405e8c654"
+      "rva": "0x2674fcc",
+      "signature": "40534883ec20488bd9488b89800000004885c97405e86ad0"
     },
     "open_battle_results": {
-      "rva": "0x1ea2e14",
+      "rva": "0x1cee480",
       "signature": "48895c2408488974241048897c241855488bec4883ec6048"
     },
     "campaign_ui_store": {
-      "rva": "0x1c309ca",
-      "signature": "48890db7373402e8468d1500488b6c245848f7db488b5c24"
+      "rva": "0x1c2636e",
+      "signature": "48890dfb3b3402e8f6411400488b6c245848f7db488b5c24"
     },
     "rebuild_choosers": {
-      "rva": "0x2910fa8",
-      "signature": "40534883ec3083610400488bd9e8ae800100c6412802e891"
+      "rva": "0x28861d8",
+      "signature": "40534883ec3083610400488bd9e8e6800100c6412802e891"
     },
     "open_pre_battle": {
-      "rva": "0x1ea2fa4",
+      "rva": "0x1cee610",
       "signature": "488bc448895810488970184889782055488d68a84881ec50"
     }
   }

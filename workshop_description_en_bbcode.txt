@@ -1,0 +1,57 @@
+[h1]Co-op Event Battles 1.2.2[/h1]
+
+Bring your [b]real army[/b] into your ally's mission and event battles in a co-op campaign: lord, heroes, items and skills included. Each player controls their own army, and the game applies casualties and experience.
+
+Fight campaign finales together with your own armies, or enable [b]normal-battle reinforcements[/b] in the mod's settings.
+
+[h2]How it works[/h2]
+[olist]
+[*]Your ally teleports to a mission battle or, if normal battles are enabled, attacks or gets attacked.
+[*]You receive a list of your armies. Pick one or decline. The scrollable picker shows unit previews below each general.
+[*]The chosen army joins [b]as reinforcements[/b]. In mission battles it returns to its original campaign position afterwards.
+[*]Both players use the game's pre-battle and results screens and can vote to fight, autoresolve or retreat where available.
+[/olist]
+
+[h2]Optional normal-battle settings[/h2]
+Open the mod's settings button at the top of the campaign screen. [b]Each player chooses when to offer their armies as reinforcements.[/b]
+[list]
+[*][b]Normal battles[/b]: off by default. Supports attacks and defenses, including settlement battles. Mission battles remain enabled.
+[*]Allow reinforcements for your ally's [b]attacks[/b], [b]defenses[/b], or both.
+[*][b]Enemy-size filter[/b]: optionally require at least 5, 10, 15 or 20 enemy units.
+[*][b]Teleport cost[/b]: free, low, normal or high. Gold cost depends on distance and applies only to normal battles. Mission battles are free. Armies you cannot afford are disabled in the picker.
+[/list]
+
+[h2]What's new in 1.2.2[/h2]
+Updated the native bridge for [b]game patch 9.0.6[/b]. Keeps the 1.2.1 picker improvements and the 1.2.0 normal-battle settings, optional costs, three-player synchronization changes and resync handling.
+
+[b]Testing status:[/b] validation for this update covers static and offline checks. Live co-op testing on 9.0.6 is still pending, including the multiplayer changes introduced in 1.2.0.
+
+[h2]Known limitation: Gotrek & Felix[/h2]
+Do not reinforce the mission battle that unlocks [b]Gotrek & Felix[/b]. Its map has no usable entry point for the allied army: it appears as incoming reinforcements but never enters the battlefield.
+
+[h2]Requirements[/h2]
+[list]
+[*][b]Co-op campaign[/b]. Inactive in ordinary single-player play.
+[*]The [b]exact supported 9.0.6 game executable[/b]. The native bridge disables itself if the executable differs, including after a game update.
+[*]Every player must use [b]mod 1.2.2, build 02f57806[/b], and restart the game after updating.
+[*]To autoresolve mission battles, use [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3837016491]Autoresolve Quest Battles[/url].
+[/list]
+
+[h2]Included native component[/h2]
+This mod includes [b]ceb_native_bridge.dll[/b]. The DLL is carried inside the Workshop pack. When a multiplayer campaign loads, the script writes or updates it beside Warhammer3.exe, verifies it and loads it. [b]No separate DLL installation is needed.[/b]
+
+The component calls the game's own battle-participant functions to add the allied army and coordinate the pre-battle and results screens. It checks the executable hash, image metadata and function signatures before enabling those calls. It does not install hooks or patch executable instructions.
+
+[h2]Source code and verification[/h2]
+The Lua and native source, build instructions and release hashes are available on GitHub:
+[url=https://github.com/Agus224/twwh3-coop-event-battles]Co-op Event Battles source[/url]
+
+[b]DLL SHA-256 for 1.2.2:[/b]
+[code]f8372920a66cfbdbaa98d1667b2ac5c96264ad8df3c5fe0a22371f901e533c7c[/code]
+[b]Pack SHA-256 for 1.2.2:[/b]
+[code]3b67199acbd163914cda16646f452a38dcb35b8ff5c02c6a2492afe779dc13b7[/code]
+
+[h2]Bug reports[/h2]
+Attach [b]coop_event_battles_log.txt[/b] and [b]coop_event_battles_native_log.txt[/b] from the game folder on [b]every player's PC[/b]. Include the game patch, mod version/build ID, battle type and number of players. You can report issues on [url=https://github.com/Agus224/twwh3-coop-event-battles/issues]GitHub[/url].
+
+[i]Unofficial mod, not affiliated with Creative Assembly or SEGA.[/i]
